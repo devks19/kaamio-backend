@@ -30,8 +30,7 @@ Built using **Java 21, Spring Boot, Spring Cloud, PostgreSQL, Redis, RabbitMQ, a
 16. [Testing](#testing)
 17. [Real-World Use Case](#real-world-use-case)
 18. [Reliability and Scalability](#reliability-and-scalability)
-19. [Contributing](#contributing)
-20. [License](#license)
+19. [License](#license)
 
 ---
 
@@ -1168,34 +1167,6 @@ The platform is designed with production-oriented reliability considerations.
 - Payment idempotency and reconciliation.
 - Database migration tracking.
 - Audit records for important business operations.
-
----
-
-## Contributing
-
-Contributions should follow the existing service boundaries and architectural conventions.
-
-Before submitting changes:
-
-1. Review the ownership of the affected business domain.
-2. Avoid accessing another service's database directly.
-3. Reuse existing API and event contracts.
-4. Add or update database migrations when required.
-5. Implement validation and authorization.
-6. Add tests for normal and failure scenarios.
-7. Verify that existing API contracts remain compatible.
-8. Update relevant technical documentation when behavior changes.
-
-### Development Guidelines
-
-- Follow established Java and Spring Boot conventions.
-- Keep controllers focused on HTTP handling.
-- Place business logic in service classes.
-- Use DTOs instead of exposing persistence entities.
-- Keep transactions within service boundaries.
-- Make message consumers idempotent.
-- Use structured exceptions and stable error codes.
-- Avoid unnecessary abstractions and service fragmentation.
 
 ---
 
