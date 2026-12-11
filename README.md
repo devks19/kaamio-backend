@@ -720,11 +720,9 @@ Docker and Docker Compose are recommended for running infrastructure dependencie
 ### 1. Clone the Repository
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/devks19/kaamio-backend.git
 cd Kaamio
 ```
-
-Replace `<REPOSITORY_URL>` with the actual Git repository URL.
 
 ### 2. Configure PostgreSQL
 
@@ -806,7 +804,7 @@ Ensure Config Server can access the configured configuration repository.
 Example configuration repository:
 
 ```text
-https://github.com/<GITHUB_USERNAME>/<CONFIG_REPOSITORY>.git
+https://github.com/devks19/kaamio-config.git
 ```
 
 Check that the configuration files for each service exist and that the Config Server can retrieve them.
