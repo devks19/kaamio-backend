@@ -1,0 +1,39 @@
+package com.customer.main.shared.exception;
+
+import org.springframework.http.HttpStatus;
+
+public enum ErrorCode {
+    VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "CUSTOMER_VALIDATION_ERROR"),
+    INVALID_REQUEST(HttpStatus.BAD_REQUEST, "CUSTOMER_INVALID_REQUEST"),
+    INVALID_COORDINATES(HttpStatus.BAD_REQUEST, "CUSTOMER_INVALID_COORDINATES"),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "CUSTOMER_UNAUTHORIZED"),
+    TOKEN_INVALID(HttpStatus.UNAUTHORIZED, "CUSTOMER_TOKEN_INVALID"),
+    TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, "CUSTOMER_TOKEN_EXPIRED"),
+    TOKEN_REVOKED(HttpStatus.UNAUTHORIZED, "CUSTOMER_TOKEN_REVOKED"),
+    FORBIDDEN(HttpStatus.FORBIDDEN, "CUSTOMER_FORBIDDEN"),
+    CUSTOMER_NOT_FOUND(HttpStatus.NOT_FOUND, "CUSTOMER_NOT_FOUND"),
+    ADDRESS_NOT_FOUND(HttpStatus.NOT_FOUND, "CUSTOMER_ADDRESS_NOT_FOUND"),
+    CUSTOMER_ALREADY_EXISTS(HttpStatus.CONFLICT, "CUSTOMER_ALREADY_EXISTS"),
+    ACCOUNT_ALREADY_LINKED(HttpStatus.CONFLICT, "CUSTOMER_ACCOUNT_ALREADY_LINKED"),
+    INVALID_CUSTOMER_STATE(HttpStatus.CONFLICT, "CUSTOMER_INVALID_STATE"),
+    ADDRESS_STATE_CONFLICT(HttpStatus.CONFLICT, "CUSTOMER_ADDRESS_STATE_CONFLICT"),
+    DATA_CONFLICT(HttpStatus.CONFLICT, "CUSTOMER_DATA_CONFLICT"),
+    EXTERNAL_SERVICE_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "CUSTOMER_EXTERNAL_SERVICE_UNAVAILABLE"),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "CUSTOMER_INTERNAL_ERROR");
+
+    private final HttpStatus httpStatus;
+    private final String code;
+
+    ErrorCode(HttpStatus httpStatus, String code) {
+        this.httpStatus = httpStatus;
+        this.code = code;
+    }
+
+    public HttpStatus getHttpStatus() {
+        return httpStatus;
+    }
+
+    public String getCode() {
+        return code;
+    }
+}
